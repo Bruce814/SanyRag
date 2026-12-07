@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 import uvicorn
 
 import agent
-import config3
+import config
 import store
 import tracer
 
