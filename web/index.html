@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三一重工 · RAG 问答</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.hds-icon { display: inline-block; width: 1em; height: 1em; flex: 0 0 auto; background-color: currentColor; -webkit-mask: var(--hds-icon-src) center / contain no-repeat; mask: var(--hds-icon-src) center / contain no-repeat; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="主导航">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">三</span>
+      <div class="brand-copy">
+        <span class="brand-name">三一重工</span>
+        <span class="brand-sub">知识库问答</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item is-active" href="/" aria-current="page">
+        <span class="hds-icon" data-hds-icon="navigation.home" style="--hds-icon-src:url(&quot;hds2-icon-assets/icon_home.svg&quot;)" aria-hidden="true"></span>
+        <span>知识问答</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="status"><span class="status-dot" aria-hidden="true"></span>本地知识库已就绪</div>
+      <div class="tech">BM25 + 向量 + RRF</div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <section class="surface">
+      <header class="page-header">
+        <div class="page-heading">
+          <h1>三一重工 · RAG 问答</h1>
+          <p>答案只来自本地知识库：30 篇新闻、10 份产品 PDF、5 个视频。</p>
+        </div>
+        <button class="btn btn-tertiary new-chat" id="new-chat" type="button" aria-label="开始新对话">
+          <span class="hds-icon" data-hds-icon="action.add" style="--hds-icon-src:url(&quot;hds2-icon-assets/icon_add.svg&quot;)" aria-hidden="true"></span>
+          <span class="btn-label">新对话</span>
+        </button>
+      </header>
+
+      <div class="stage" id="stage">
+        <section class="hero" id="hero">
+          <div class="hero-inner">
+            <h2>有什么可以帮你？</h2>
+            <p class="hero-sub">产品参数、行业动态、视频内容，都可以直接问。</p>
+            <div id="composer-home">
+              <div class="composer-area" id="composer-area">
+                <form class="composer" id="composer">
+                  <label class="sr-only" for="q">输入问题</label>
+                  <textarea id="q" rows="1" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+                  <button class="btn btn-primary send" id="send" type="submit">发送</button>
+                </form>
+                <p class="hint">检索 top-5，回答附带来源；资料不足时会明确说明。</p>
+              </div>
+            </div>
+            <div class="samples" aria-label="示例问题">
+              <button class="sample" type="button">SW936E 电动装载机的整机质量是多少</button>
+              <button class="sample" type="button">SPS1212HA 的最大工作高度是多少</button>
+              <button class="sample" type="button">2025 年 1-10 月全国新增并网风电装机多少</button>
+              <button class="sample" type="button">视频里讲了哪些智能制造内容</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="thread" id="chat" aria-live="polite" hidden>
+          <div class="thread-inner" id="thread"></div>
+        </div>
+        <div class="dock" id="composer-dock"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

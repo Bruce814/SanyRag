@@ -1,0 +1,294 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "SW936E 电动装载机的整机质量是多少",
+      "created_at": "2026-12-07T18:06:36+08:00"
+    },
+    {
+      "role": "assistant",
+      "content": "SW936E 电动装载机的整机质量为11600±300kg[1]。",
+      "type": "reply",
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "product-004-0000",
+          "doc_id": "product-004",
+          "doc_type": "pdf",
+          "title": "SW936E 电动装载机",
+          "location": "p.1",
+          "heading": "SW936E",
+          "snippet": "[图片] 画面主体是一台停放在露天砂石料场空地上的轮式装载机（铲车），车身采用浅青蓝色涂装，配备黑色封闭式驾驶室、四个大型越野轮胎以及前方放低的黑色铲斗，背景为成堆的白色砂石料和晴朗的蓝天白云。图中可见的文字与参数包括：装载机黑色动臂侧面印有白色大写字母“SAN”，车身侧面的型号标识牌上标注为“SW936E”。\n\nSW936E\n\n整机质量：11600±300kg\n\n额定载重量：3500kg\n\n斗容：2.0~3.2m3\n\n电动轮式装载机\n\n智控灵动 节能劲稳\n\n节\n\n好\n\n能\n",
+          "href": "/api/file/product-004#page=1",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-004_p1_01.jpg",
+          "page": 1
+        },
+        {
+          "rank": 2,
+          "chunk_id": "product-010-0006",
+          "doc_id": "product-010",
+          "doc_type": "pdf",
+          "title": "SY60E 小型电动挖掘机",
+          "location": "p.6",
+          "heading": "性能卓越 科技环保 > 技术规格",
+          "snippet": "技术规格\n\n技术规格\n\n[图片] 这张图片是一张三一（SANY）品牌履带式挖掘机的工程尺寸标注图，采用白底黑线的技术制图风格，左侧为挖掘机的侧视图，右侧为对应的后视/端视图，图中通过尺寸线和箭头标出了各部位的字母代号参数。侧视图完整呈现了挖掘机的履带底盘、驾驶室、动臂、斗杆与铲斗轮廓，其中动臂上印有“SANY”字样；侧视图上方标注整机总长为A，驾驶室顶棚区域标注为H，右侧垂直方向自上而下依次标注总高C、F、E，底部履带接地及长度方向标注I、J，铲斗与前端工作装置附近标注O、N",
+          "href": "/api/file/product-010#page=6",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-010_p6_13.png,assets/product-010_p6_14.png",
+          "page": 6
+        },
+        {
+          "rank": 3,
+          "chunk_id": "product-012-0004",
+          "doc_id": "product-012",
+          "doc_type": "pdf",
+          "title": "SY412C-8S 装载机产品画册",
+          "location": "p.4",
+          "heading": "Truck link1.0",
+          "snippet": "电子围栏+搅拌桶正反转监控，主动异常报警，结合摄像头实时抓拍，让偷料行为无处遁形\n\n先进制动技术\n\n专用柔性制动系统，刹车响应快，制动力大，制动距离缩短15%\n\n安全性能强，刹车快且稳，行驶安全",
+          "href": "/api/file/product-012#page=4",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-012_p4_02.jpg,assets/product-012_p4_03.jpg,assets/product-012_p4_06.jpg,assets/product-012_p4_05.jpg,assets/product-012_p4_07.jpg,assets/product-012_p4_04.jpg",
+          "page": 4
+        },
+        {
+          "rank": 4,
+          "chunk_id": "product-007-0011",
+          "doc_id": "product-007",
+          "doc_type": "pdf",
+          "title": "SCIM1213REC6 三一移动反击式破碎站（电动版）",
+          "location": "p.6",
+          "heading": "产品手册 > 移动筛分站",
+          "snippet": "[图片] 画面主体是一台置于荒漠空地中的大型履带式移动筛分破碎设备，整机采用红、白、灰配色，中部为倾斜布置的筛分箱体，四周设有安全护栏，箱体下方由多组银色液压油缸支撑臂托举，底部配备黑色橡胶履带行走底盘，左后方可见白色动力舱；设备右上方伸出一条带黑色挡板的红色输送带，左后方则折叠收起两条平行的输送臂，右侧地面堆放着一座灰褐色砂石料堆，背景为开阔的沙地、远处低矮山脉与带薄云的渐变蓝天。在设备红色侧梁上印有清晰的白色型号文字“SCM1860”。\n\n三一移动破碎筛分回收设备\n\n油电",
+          "href": "/api/file/product-007#page=6",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-007_p6_14.jpg",
+          "page": 6
+        },
+        {
+          "rank": 5,
+          "chunk_id": "product-004-0002",
+          "doc_id": "product-004",
+          "doc_type": "pdf",
+          "title": "SW936E 电动装载机",
+          "location": "p.2",
+          "heading": "SW936E > 智控灵动 节能劲稳 > 轻装焕新 高效赋能",
+          "snippet": "本手册尽可能在现有资料上做到全面详实，考虑到湖州三一装载机有限公司技术不断进步更新，随时对产品技术参数、配置等信息进行修改和调整，\n\n因此本产品手册仅做参考使用，具体机型的外观、配置、技术参数等以代理商销售实际机型为准。\n2026年05月出版\n\n三一装载微信公众号",
+          "href": "/api/file/product-004#page=2",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-004_p2_04.png,assets/product-004_p2_03.png,assets/product-004_p2_02.png",
+          "page": 2
+        }
+      ],
+      "trace_id": "14792197a81b49c484ed6ca147c5744b",
+      "created_at": "2026-12-07T18:06:36+08:00"
+    },
+    {
+      "role": "user",
+      "content": "挖掘机跑的有多块",
+      "created_at": "2026-12-07T18:10:41+08:00"
+    },
+    {
+      "role": "assistant",
+      "content": "检索资料中未提供任何挖掘机的行驶速度参数，仅SY60E挖掘机提到了“行走速度(高/低) 3.7/2.1(km/h)”[1]，但该数据属于SY60E小型电动挖掘机，而问题未指定具体型号，无法确认是否指该机型。请提供具体挖掘机型号（如SY60E、SY215E等）以便准确回答。",
+      "type": "UNSUPPORT",
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "product-010-0006",
+          "doc_id": "product-010",
+          "doc_type": "pdf",
+          "title": "SY60E 小型电动挖掘机",
+          "location": "p.6",
+          "heading": "性能卓越 科技环保 > 技术规格",
+          "snippet": "技术规格\n\n技术规格\n\n[图片] 这张图片是一张三一（SANY）品牌履带式挖掘机的工程尺寸标注图，采用白底黑线的技术制图风格，左侧为挖掘机的侧视图，右侧为对应的后视/端视图，图中通过尺寸线和箭头标出了各部位的字母代号参数。侧视图完整呈现了挖掘机的履带底盘、驾驶室、动臂、斗杆与铲斗轮廓，其中动臂上印有“SANY”字样；侧视图上方标注整机总长为A，驾驶室顶棚区域标注为H，右侧垂直方向自上而下依次标注总高C、F、E，底部履带接地及长度方向标注I、J，铲斗与前端工作装置附近标注O、N",
+          "href": "/api/file/product-010#page=6",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-010_p6_13.png,assets/product-010_p6_14.png",
+          "page": 6
+        },
+        {
+          "rank": 2,
+          "chunk_id": "product-004-0000",
+          "doc_id": "product-004",
+          "doc_type": "pdf",
+          "title": "SW936E 电动装载机",
+          "location": "p.1",
+          "heading": "SW936E",
+          "snippet": "[图片] 画面主体是一台停放在露天砂石料场空地上的轮式装载机（铲车），车身采用浅青蓝色涂装，配备黑色封闭式驾驶室、四个大型越野轮胎以及前方放低的黑色铲斗，背景为成堆的白色砂石料和晴朗的蓝天白云。图中可见的文字与参数包括：装载机黑色动臂侧面印有白色大写字母“SAN”，车身侧面的型号标识牌上标注为“SW936E”。\n\nSW936E\n\n整机质量：11600±300kg\n\n额定载重量：3500kg\n\n斗容：2.0~3.2m3\n\n电动轮式装载机\n\n智控灵动 节能劲稳\n\n节\n\n好\n\n能\n",
+          "href": "/api/file/product-004#page=1",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-004_p1_01.jpg",
+          "page": 1
+        },
+        {
+          "rank": 3,
+          "chunk_id": "news-031-0000",
+          "doc_id": "news-031",
+          "doc_type": "markdown",
+          "title": "央视财经×三一重工：开工率与工作量双增，多地掀起“年末冲刺”热潮",
+          "location": "",
+          "heading": "央视财经×三一重工：开工率与工作量双增，多地掀起“年末冲刺”热潮",
+          "snippet": "央视财经×三一重工：开工率与工作量双增，多地掀起“年末冲刺”热潮\n\n发布时间：2025.12.19\n来源：央视财经\n\n挖掘机是基础设施建设的“标配”，是反映基础设施建设、观察固定资产投资等经济变化的风向标。央视财经与三一重工、树根科技联合打造的“央视财经挖掘机指数”发布了最新相关数据。11月份，虽然受北方冬季施工条件限制，依然挡不住项目建设的火热势头，多地掀起“年末冲刺”热潮，11月全国工程机械平均开工率与工作量均实现环比增长。\n\n[图片] 2025年11月央视财经挖掘机指数",
+          "href": "",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/img_cf441008b654.png"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "product-011-0007",
+          "doc_id": "product-011",
+          "doc_type": "pdf",
+          "title": "SY215E 挖掘机产品画册（2026）",
+          "location": "p.7",
+          "heading": "保养与服务",
+          "snippet": "作业范围(mm)\nSY215E\n\na.\n\n最大挖掘高度\n\n9600\n\n先进的制造技术\n\n完备的研发试验体系\n\n安全认证\n\nb.\n\n最大卸载高度\n\n6730\n\n先进的制造技术是打造卓越产品的可靠保证。\n\n完备的研发试验体系是卓越性能的坚强\n\n采用先进的型材骨架设计，完全满足欧标\n\nc.\n\n最大挖掘深度\n\n6255\n\n三一拥有RGV 装配流水线和全自动焊接\n\n后盾。功能完备整机耐久试验中心，每款\n\nROPS 安全性要求经历30h 高强度台架\n\nd.\n\n最大挖掘距离\n\n10280\n",
+          "href": "/api/file/product-011#page=7",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-011_p7_29.jpg,assets/product-011_p7_34.jpg,assets/product-011_p7_33.jpg,assets/product-011_p7_31.jpg,assets/product-011_p7_30.jpg,assets/product-011_p7_32.jpg,assets/product-011_p7_35.jpg",
+          "page": 7
+        },
+        {
+          "rank": 5,
+          "chunk_id": "video-005_000339720_000350320",
+          "doc_id": "video-005",
+          "doc_type": "video",
+          "title": "《履行》纪录片 第一季03集",
+          "location": "339.7-350.3s",
+          "heading": "",
+          "snippet": "[语音] 其重量好，车的性能也稳定，操作起来比较细腻。微动转向性不是比较细腻的那我们现在这个车原版原漆，甚至这些字，还有那个上面那个贴纸都属于出厂的是物那个原车的漆。\n[画面文字] 微动转向性都比较细腻\n3-11\nSA\n一科技\n甚至这些字和贴纸\n都属于出厂时原车的漆\n[画面] 阴天，泥泞的户外施工场地，背景为连绵绿山与远处白色厂房及红色龙门吊；第一帧右侧停有一台红黑相间的履带式起重机，履带深陷泥中，左侧可见堆放的混凝土预制板与一辆银灰色皮卡；第二帧中一名戴白安全帽、穿黑白条纹",
+          "href": "/api/file/video-005#t=339.7",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/video-005_t000340780.jpg,assets/video-005_t000345020.jpg,assets/video-005_t000349260.jpg",
+          "time": [
+            339.72,
+            350.32
+          ]
+        }
+      ],
+      "trace_id": "07d811366bf74171bc5b2c27068af624",
+      "created_at": "2026-12-07T18:10:41+08:00"
+    },
+    {
+      "role": "user",
+      "content": "茂名在用哪些机器",
+      "created_at": "2026-12-07T21:11:31+08:00"
+    },
+    {
+      "role": "assistant",
+      "content": "检索资料中仅提及茂名市潘茂名公园场景中“一台1600吨的起重机”正在待命作业[1]，但未说明该设备是否“在用”（即实际投入运行）、所属单位、具体型号（如SAC系列）、使用工况或是否为三一重工产品；其余资料均未涉及茂名地区的设备部署情况。资料缺乏茂名在用机器的完整清单、型号、数量、使用单位或作业项目等关键信息。请提供更具体的线索，例如设备类型（起重机/挖掘机/泵车等）、项目名称（如石化厂建设）、或时间范围（如2023年至今）。",
+      "type": "UNSUPPORT",
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "video-002_000045920_000058600",
+          "doc_id": "video-002",
+          "doc_type": "video",
+          "title": "《履行》纪录片 第二季01集",
+          "location": "45.9-58.6s",
+          "heading": "",
+          "snippet": "[语音] 我现在所在的位置是广东省茂名市的潘茂名公园。几十年前，这里人头攒动，机械轰鸣，茂名就是从这里开始完成了它的华丽转身。而新时代的石化城市科技的发展改变了生产方式，机械设备也取缔了人力。现在在我身后的就是一台1600吨的起重机，正在准备作业，他就要去吊装的是一个石化厂的800吨的高炉。这种巨型的变形金刚是如何助力石化的建设，我们一起去见证一下。\n[画面文字] 完成了它的华丽转身\n机械设备也取代了人力\n万家福朋喜来登酒店\n鸿茗国际\n茂名站C位\n机享难得\n就是一台1600吨",
+          "href": "/api/file/video-002#t=45.9",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/video-002_t000047188.jpg,assets/video-002_t000052260.jpg,assets/video-002_t000057332.jpg",
+          "time": [
+            45.92,
+            58.6
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "product-010-0004",
+          "doc_id": "product-010",
+          "doc_type": "pdf",
+          "title": "SY60E 小型电动挖掘机",
+          "location": "p.4",
+          "heading": "性能卓越 科技环保 > 核心配置 高效节能 > 大功率电机 > 超长续航",
+          "snippet": "[图片] 画面主体是一台停放在褐色土堆上的浅蓝色履带式挖掘机，其挖掘臂向右前方伸展，黑色铲斗悬于空中，背景为晴朗的蓝天与朵朵白云，前景是一片虚化的绿色草地。机身上可见多处文字标识：动臂侧面印有白色“SANY”字样，驾驶室顶部同样标有“SANY”，机身尾部侧面的红色铭牌上则清晰标注着型号参数“SY60E”。\n\n超长续航\n\n补能便捷\n\n超长续航,一次充满电，续航5-8h。\n大容量电池组,宁德电池+国标充电口+高压平台。\n定制低速大扭电机,定制41kW低速大扭电机，动力更强。\n\n快",
+          "href": "/api/file/product-010#page=4",
+          "source_url": "https://www.sanygroup.com/product/1511.html",
+          "published_at": "",
+          "publisher": "三一集团官网",
+          "assets": "assets/product-010_p4_11.jpg",
+          "page": 4
+        },
+        {
+          "rank": 3,
+          "chunk_id": "product-004-0000",
+          "doc_id": "product-004",
+          "doc_type": "pdf",
+          "title": "SW936E 电动装载机",
+          "location": "p.1",
+          "heading": "SW936E",
+          "snippet": "[图片] 画面主体是一台停放在露天砂石料场空地上的轮式装载机（铲车），车身采用浅青蓝色涂装，配备黑色封闭式驾驶室、四个大型越野轮胎以及前方放低的黑色铲斗，背景为成堆的白色砂石料和晴朗的蓝天白云。图中可见的文字与参数包括：装载机黑色动臂侧面印有白色大写字母“SAN”，车身侧面的型号标识牌上标注为“SW936E”。\n\nSW936E\n\n整机质量：11600±300kg\n\n额定载重量：3500kg\n\n斗容：2.0~3.2m3\n\n电动轮式装载机\n\n智控灵动 节能劲稳\n\n节\n\n好\n\n能\n",
+          "href": "/api/file/product-004#page=1",
+          "source_url": "https://www.sanygroup.com/product/1578.html",
+          "published_at": "",
+          "publisher": "三一集团官网",
+          "assets": "assets/product-004_p1_01.jpg",
+          "page": 1
+        },
+        {
+          "rank": 4,
+          "chunk_id": "video-001_000208160_000235040",
+          "doc_id": "video-001",
+          "doc_type": "video",
+          "title": "《履行》纪录片 第一季01集",
+          "location": "208.2-235.0s",
+          "heading": "",
+          "snippet": "[语音] 嗯，这边是深中通道中交二行局的标段，我们主要业务是做桥梁安装。然后石化冶金市政权属设备租赁公司，单一的只做履带吊租赁。 我们是2018年6月份第一台设备进到这边。 总共有13台履带吊在这边，从90到260。呃，我们这边是每一台机两个司机，26个司机加两个管理人员。\n[画面文字] SANY\n机械设备标识牌\n力昌机械\nLI CHANG MACHINERY\n桥梁安装 石化 冶金 市政\n我们是2018年6月份第一台设备进到这边\n我们这边是每一台机两个司机\n[画面] 在阴天海",
+          "href": "/api/file/video-001#t=208.2",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/video-001_t000210847.jpg,assets/video-001_t000221600.jpg,assets/video-001_t000232352.jpg",
+          "time": [
+            208.16,
+            235.04
+          ]
+        },
+        {
+          "rank": 5,
+          "chunk_id": "product-011-0003",
+          "doc_id": "product-011",
+          "doc_type": "pdf",
+          "title": "SY215E 挖掘机产品画册（2026）",
+          "location": "p.4",
+          "heading": "先进的节能技术",
+          "snippet": "先进的节能技术\n\n[图片] 画面主体是一台蓝色的履带式液压挖掘机，停放在黑色背景下的一块灰色地面上，其工作装置由动臂、斗杆、液压油缸和带齿的灰色金属铲斗组成，驾驶室位于机身中部，底部为深色金属履带。机身动臂侧面印有白色的“SANY”品牌字样，其左侧配有一个含“E”字母及“Electric”字样的电动标识；机身尾部侧面印有红白相间的型号标识，上方为“SY”，下方为“215E”；动臂与斗杆连接处附近还贴有一个黄色的三角形警告标志。\n\n按每年3000h计算，每年可节约18万\n\n先进",
+          "href": "/api/file/product-011#page=4",
+          "source_url": "",
+          "published_at": "",
+          "publisher": "",
+          "assets": "assets/product-011_p4_12.jpg,assets/product-011_p4_14.jpg,assets/product-011_p4_13.jpg",
+          "page": 4
+        }
+      ],
+      "trace_id": "c9537f71b0d440d0941db5349bf6a22c",
+      "created_at": "2026-12-07T21:11:31+08:00"
+    }
+  ]
+}
