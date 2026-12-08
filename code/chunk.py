@@ -68,8 +68,6 @@ class ImageCache:
             encoding="utf-8")
 
 
-## 不好理解 Chunk，就把它和 Block 等效。 
-
 @dataclass
 class Chunk:
     """一个可检索块。"""
@@ -80,7 +78,7 @@ class Chunk:
     chunk_index: int ## 0,1,2,3
     title: str
     text: str
-    embed_text: str ## 需要学习怎么拼接，⭐️⭐️
+    embed_text: str
     heading_path: list[str] = field(default_factory=list)
     page: int | None = None
     time: tuple[float, float] | None = None

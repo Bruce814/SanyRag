@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from io import BytesIO
 from pathlib import Path
 import base64
 import os
 
-from dashscope import Generation, MultiModalConversation, TextEmbedding
+from dashscope import (Generation, MultiModalConversation, TextEmbedding,
+                       TextReRank)
 from dashscope.audio.asr import Recognition, RecognitionCallback
 from langchain_core.embeddings import Embeddings
 
@@ -89,6 +90,15 @@ class StreamEvent:
     finished: bool
 
 
+@dataclass
+class RerankResult:
+    """一次重排的 (原下标, 相关性) 列表与调用信息。"""
+
+    scores: list[tuple[int, float]]
+    request_id: str = ""
+    usage: dict = field(default_factory=dict)
+
+
 def require_key() -> None:
     """检查环境变量里的 API Key。"""
     if not os.environ.get("DASHSCOPE_API_KEY", "").strip():
@@ -162,6 +172,34 @@ def _usage(resp) -> dict:
         return dict(usage)
     keys = ("input_tokens", "output_tokens", "total_tokens")
     return {key: getattr(usage, key) for key in keys if hasattr(usage, key)}
+
+
+def rerank(query: str, documents: list[str],
+           top_n: int | None = None,
+           instruct: str | None = None) -> RerankResult:
+    """调用百炼 qwen3-rerank，返回按相关性排序的 (原下标, 分数)。"""
+    require_key()
+    if not documents:
+        return RerankResult([])
+    resp = TextReRank.call(
+        model=config.RERANK_MODEL, query=query, documents=documents,
+        top_n=top_n, return_documents=False,
+        instruct=instruct or config.RERANK_INSTRUCT)
+    if resp.status_code != 200:
+        raise RuntimeError(f"重排失败 [{resp.status_code}] "
+                           f"{getattr(resp, 'message', '')}")
+    results = getattr(getattr(resp, "output", None), "results", None) or []
+    scores = []
+    for item in results:
+        index = (item.get("index") if isinstance(item, dict)
+                 else getattr(item, "index", None))
+        score = (item.get("relevance_score") if isinstance(item, dict)
+                 else getattr(item, "relevance_score", None))
+        if index is None or score is None:
+            continue
+        scores.append((int(index), float(score)))
+    return RerankResult(scores, str(getattr(resp, "request_id", "")),
+                        _usage(resp))
 
 
 def caption_image(data: bytes) -> str:

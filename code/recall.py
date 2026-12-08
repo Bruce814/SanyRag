@@ -5,12 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 import json
+import logging
 from urllib.parse import quote
 
 from langchain_core.documents import Document
 
 import config
 import retriever
+import serve_api
 import tracer
 
 
@@ -33,9 +35,16 @@ class KnowledgeRecall:
 
     def recall(self, queries: list[str], k: int,
                trace: tracer.Trace | None = None) -> RecallResult:
-        """召回主入口：检索 → 去重限额 → 拼上下文 → 整理来源。"""
+        """召回主入口：检索 → 重排 → 去重限额 → 拼上下文 → 整理来源。"""
         k = max(1, min(k, config.CANDIDATE_K))
-        documents = self.retrieve(queries, k, trace)
+        candidate_k = k
+        if config.RERANK_ENABLED:
+            candidate_k = min(max(k, config.RERANK_CANDIDATES),
+                              config.CANDIDATE_K)
+        documents = self.retrieve(queries, candidate_k, trace)
+        if config.RERANK_ENABLED and queries and documents:
+            documents = self.rerank(
+                queries[0], documents, min(k, config.RERANK_TOP_N), trace)
         used = limit_context(documents)
         context = build_context(used)
         sources = [source(doc, rank) for rank, doc in enumerate(used, 1)]
@@ -74,6 +83,58 @@ class KnowledgeRecall:
                 doc_brief(doc, rank)
                 for rank, doc in enumerate(documents, 1)]}
             return documents
+
+    def rerank(self, query: str, documents: list[Document], limit: int,
+               trace: tracer.Trace | None = None) -> list[Document]:
+        """用百炼 qwen3-rerank 对 RRF 候选重排；失败时保留原顺序。"""
+        if not query or limit <= 0 or len(documents) <= 1:
+            return documents[:limit]
+        texts = [rerank_text(doc) for doc in documents]
+        try:
+            if trace is None:
+                result = serve_api.rerank(query, texts, top_n=len(texts))
+            else:
+                with trace.span(
+                        "rerank",
+                        {"query": query, "candidates": len(documents),
+                         "chunk_ids": [str(doc.metadata.get("chunk_id") or "")
+                                       for doc in documents]},
+                        parent_id=trace.root_id, kind="rerank",
+                        extra={"model": config.RERANK_MODEL,
+                               "top_n": limit}) as span:
+                    result = serve_api.rerank(query, texts,
+                                              top_n=len(texts))
+                    span.output = {"results": [
+                        {"index": index, "score": round(score, 6)}
+                        for index, score in result.scores]}
+                    span.usage = result.usage
+                    span.extra["request_id"] = result.request_id
+        except Exception as exc:
+            logging.warning("重排失败，保留 RRF 顺序：%s", exc)
+            return documents[:limit]
+
+        ordered: list[Document] = []
+        seen: set[int] = set()
+        for index, score in result.scores:
+            if 0 <= index < len(documents) and index not in seen:
+                doc = documents[index]
+                doc.metadata["rerank_score"] = round(score, 6)
+                ordered.append(doc)
+                seen.add(index)
+        for index, doc in enumerate(documents):
+            if index not in seen:
+                ordered.append(doc)
+        return ordered[:limit]
+
+
+def rerank_text(doc: Document) -> str:
+    """拼出送进 rerank 的文本：标题｜章节 + 正文。"""
+    meta = doc.metadata
+    head = "｜".join(str(value) for value in
+                     (meta.get("title"), meta.get("heading")) if value)
+    text = str(meta.get("text") or doc.page_content or "")
+    body = f"{head}\n{text}" if head else text
+    return body[:config.RERANK_MAX_CHARS]
 
 
 def limit_context(documents: list[Document]) -> list[Document]:

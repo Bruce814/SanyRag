@@ -64,6 +64,15 @@ MAX_QUERIES = 3                            # 最多融合 3 个 query
 QUERY_WEIGHTS = (1.0, 0.8, 0.6)            # 多 query 加权 RRF
 RRF_K = 60                                 # RRF 平滑常数
 
+# Rerank：RRF 后交给百炼 qwen3-rerank 重排（DashScope 托管的 Qwen3 Reranker）
+RERANK_ENABLED = True
+RERANK_MODEL = "qwen3-rerank"              # SiliconFlow 的 8B 权重是 Qwen/Qwen3-Reranker-8B
+RERANK_CANDIDATES = 10                     # 送入 rerank 的 RRF 候选数
+RERANK_TOP_N = 5                           # rerank 后保留条数
+RERANK_MAX_CHARS = 2000                    # 每条候选进入 rerank 的字符上限
+RERANK_INSTRUCT = ("Given a web search query, retrieve relevant "
+                   "passages that answer the query.")
+
 # 生成与多轮对话
 CHAT_MODEL = "qwen-plus"
 REWRITE_TEMPERATURE = 0.0

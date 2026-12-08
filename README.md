@@ -4,7 +4,7 @@
 
 ## 主要功能
 
-- **混合检索**：BM25 + 向量检索（Chroma，`text-embedding-v4`，1024 维），按 RRF 加权融合，支持多查询召回与按文档去重。
+- **混合检索**：BM25 + 向量检索（Chroma，`text-embedding-v4`，1024 维），按 RRF 加权融合，支持多查询召回与按文档去重；RRF 后再用 `qwen3-rerank` 重排，取最相关的 5 条进入上下文。
 - **多轮对话**：根据历史把当前问题改写为 1-3 个独立检索查询，并自动裁剪历史长度。
 - **意图路由与安全**：LLM 前置检查区分 `normal / chitchat / negative / unsafe / injection`，对投诉、越权、注入等问题走固定兜底话术。
 - **语义缓存**：常见问题命中后直接返回，省去检索与生成。
@@ -21,7 +21,7 @@ SanyRag/
 │   ├── app.py               # FastAPI 服务入口（Web 问答 + 文件引用）
 │   ├── agent.py             # RAG Agent 编排、流式事件、命令行入口
 │   ├── guard.py             # 意图路由与语义缓存
-│   ├── recall.py            # 知识召回、上下文与来源组装
+│   ├── recall.py            # 知识召回、rerank 重排、上下文与来源组装
 │   ├── retriever.py         # Chroma 向量库 + BM25 混合检索
 │   ├── generation.py        # 受控流式生成与引用校验
 │   ├── reply.py             # 「回复类型 / 回复内容」协议解析
@@ -46,7 +46,7 @@ SanyRag/
 | 模块          | 方案                                                                          |
 | ------------- | ----------------------------------------------------------------------------- |
 | Web 服务      | FastAPI + Uvicorn                                                             |
-| 检索          | Chroma + BM25（jieba 分词）+ RRF 融合                                         |
+| 检索          | Chroma + BM25（jieba 分词）+ RRF 融合，`qwen3-rerank` 重排                    |
 | 生成          | 通义千问 `qwen-plus`（流式）                                                  |
 | 嵌入 / 多模态 | `text-embedding-v4`、`qwen3-vl-plus`、`qwen-vl-ocr`、`paraformer-realtime-v2` |
 | 前端          | 原生 HTML / CSS / JavaScript                                                  |
@@ -211,5 +211,9 @@ curl -X POST http://127.0.0.1:8000/api/ask \
 | `TOP_K`           | `10`                | 默认返回条数                           |
 | `CANDIDATE_K`     | `20`                | 单路召回候选条数                       |
 | `WEIGHTS`         | `(0.5, 0.5)`        | BM25 / 向量融合权重                    |
+| `RERANK_ENABLED`  | `True`              | 是否启用 `qwen3-rerank` 重排           |
+| `RERANK_MODEL`    | `qwen3-rerank`      | 百炼托管的重排模型                     |
+| `RERANK_CANDIDATES` | `10`              | 送入 rerank 的 RRF 候选条数            |
+| `RERANK_TOP_N`    | `5`                 | rerank 后保留条数                      |
 | `CACHE_THRESHOLD` | `0.95`              | 语义缓存命中阈值                       |
 | `CHROMA_DIR`      | `code/chroma`       | 本地向量库路径                         |
